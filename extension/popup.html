@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8" />
+  <title>Phishing URL Detector</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" width="24" height="24" />
+    <h1>Phishing Detector</h1>
+  </header>
+
+  <div id="url-box" class="url-box">—</div>
+
+  <div id="loading" class="loading hidden">
+    <div class="spinner"></div>
+    <span>Analiziram URL...</span>
+  </div>
+
+  <div id="result" class="result hidden">
+    <div id="verdict-badge" class="verdict-badge">
+      <span id="verdict-icon" class="verdict-icon"></span>
+      <span id="verdict-text" class="verdict-text"></span>
+    </div>
+
+    <div class="confidence-row">
+      <span>Confidence</span>
+      <span id="confidence-value">—</span>
+    </div>
+    <div class="confidence-bar">
+      <div id="confidence-fill" class="confidence-fill"></div>
+    </div>
+
+    <details id="features-details">
+      <summary>Najuticajnije karakteristike</summary>
+      <ul id="features-list"></ul>
+    </details>
+
+    <ul id="notes-list" class="notes-list hidden"></ul>
+  </div>
+
+  <div id="error" class="error hidden"></div>
+
+  <footer>
+    <label for="api-base">API adresa</label>
+    <input id="api-base" type="text" placeholder="http://localhost:8000" />
+    <button id="save-api-base">Sačuvaj</button>
+    <button id="recheck">Provjeri ponovo</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

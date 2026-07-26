@@ -1,0 +1,14 @@
+.git
+.gitignore
+__pycache__
+*.pyc
+.pytest_cache
+venv
+.venv
+data
+thesis
+tests
+extension
+Dockerfile
+README.md
+ARCHITECTURE.md
