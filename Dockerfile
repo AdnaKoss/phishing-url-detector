@@ -9,6 +9,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY api/ ./api/
 COPY features/ ./features/
 COPY model/ ./model/
+COPY frontend/ ./frontend/
 COPY run.py .
 
 # model/artifacts/random_forest_model.pkl is committed to the repo, so the

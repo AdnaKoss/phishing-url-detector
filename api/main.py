@@ -18,6 +18,7 @@ import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from api.schemas import FeatureContribution, HealthResponse, PredictRequest, PredictResponse
 from features.extractor import APPROXIMATED_FEATURES, FEATURE_ORDER, URLFeatureExtractor
@@ -119,6 +120,14 @@ def predict(payload: PredictRequest) -> PredictResponse:
         top_features=top_features,
         notes=result.notes,
     )
+
+
+# Mounted last so it never shadows /health, /predict, /docs etc. above: Starlette
+# tries routes in registration order and this Mount only catches what nothing
+# else matched. Serves the plain HTML/CSS/JS UI at http://localhost:8000/.
+FRONTEND_DIR = ROOT / "frontend"
+if FRONTEND_DIR.exists():
+    app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")
 
 
 def _top_feature_contributions(features: dict, model, top_n: int = 8) -> list[FeatureContribution]:

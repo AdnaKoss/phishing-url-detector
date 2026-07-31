@@ -1,7 +1,7 @@
 # Phishing URL Detector
 
 Aplikacija za detekciju phishing URL-ova u realnom vremenu — REST API (FastAPI) +
-Chrome/Edge browser extension — izgrađena na modelu iz bachelor rada
+web frontend + Chrome/Edge browser extension — izgrađena na modelu iz bachelor rada
 **"Primjena mašinskog učenja u detekciji phishing napada"** (originalni materijali:
 [`thesis/`](thesis/)).
 
@@ -52,6 +52,7 @@ URL  →  feature extraction (features/)  →  Random Forest (model/)  →  Fast
 api/            FastAPI aplikacija (main.py, schemas.py)
 features/       Ekstrakcija feature-a iz sirovog URL-a
 model/          Trening skripta (train.py) + serijalizovani model (artifacts/)
+frontend/       Čist HTML/CSS/JS web UI (input + dugme "Provjeri" + rezultat)
 extension/      Chrome/Edge Manifest V3 extension
 tests/          pytest testovi (feature extraction + API)
 data/           UCI Phishing Websites dataset (.arff)
@@ -84,7 +85,8 @@ python run.py
 ```
 
 API je dostupan na `http://localhost:8000`, a interaktivna Swagger dokumentacija na
-`http://localhost:8000/docs`.
+`http://localhost:8000/docs`. Web UI (`frontend/`) se servira sa iste adrese —
+otvori `http://localhost:8000/` u browseru, unesi URL i klikni **Provjeri**.
 
 ### Primjer poziva
 
@@ -112,6 +114,21 @@ curl -X POST http://localhost:8000/predict \
 `notes` sadrži upozorenja kad neki live feature nije mogao biti provjeren (npr. sajt
 nedostupan, WHOIS timeout) — u tom slučaju taj feature koristi neutralni/legitiman
 default (vidi [ARCHITECTURE.md](ARCHITECTURE.md#poznato-ograničenje)).
+
+## Web frontend
+
+Jednostavan HTML/CSS/JS UI u [`frontend/`](frontend/) (bez build koraka, bez
+framework-a) — FastAPI ga servira direktno na `/` pored API ruta (vidi
+`app.mount("/", StaticFiles(...))` u [`api/main.py`](api/main.py)), pa je dovoljno
+pokrenuti `python run.py` i otvoriti `http://localhost:8000/`.
+
+Unosi se URL, klikne se **Provjeri**, i prikazuje se:
+
+- vizuelni indikator (zeleno = legitimna stranica, crveno = phishing) sa confidence score-om,
+- napomene kad neki live feature nije mogao biti provjeren (npr. sajt nedostupan),
+- top 3 feature-a koji su najviše uticali na tu konkretnu odluku, sa oznakom
+  da li trenutno ukazuju na rizik (crvena tačka), su neutralni (žuta) ili
+  ukazuju na legitimnost (zelena).
 
 ## Browser extension (Chrome / Edge)
 

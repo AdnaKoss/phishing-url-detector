@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phishing URL Detector</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <header class="header">
+      <h1>Phishing URL Detector</h1>
+      <p class="subtitle">
+        Random Forest model treniran na UCI Phishing Websites Dataset-u &mdash;
+        nadogradnja bachelor rada
+        <em>&bdquo;Primjena ma&scaron;inskog u&#269;enja u detekciji phishing napada&ldquo;</em>.
+      </p>
+    </header>
+
+    <form id="predict-form" class="form">
+      <label for="url-input" class="sr-only">URL za provjeru</label>
+      <input
+        id="url-input"
+        name="url"
+        type="text"
+        placeholder="https://www.paypal.com/signin"
+        autocomplete="off"
+        required
+      />
+      <button id="submit-btn" type="submit">Provjeri</button>
+    </form>
+
+    <p id="error-box" class="error hidden"></p>
+
+    <section id="result" class="result hidden">
+      <div id="result-banner" class="banner">
+        <span id="result-icon" class="icon"></span>
+        <div>
+          <div id="result-label" class="label"></div>
+          <div id="result-confidence" class="confidence"></div>
+        </div>
+      </div>
+
+      <div id="notes" class="notes hidden"></div>
+
+      <h2 class="section-title">Najuticajniji feature-i</h2>
+      <ul id="feature-list" class="feature-list"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

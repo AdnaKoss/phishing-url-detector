@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart LR
-    A[Korisnik unosi URL\n(extension popup ili API klijent)] --> B[POST /predict\nFastAPI]
+    A[Korisnik unosi URL\n(web UI, extension popup ili API klijent)] --> B[POST /predict\nFastAPI]
     B --> C[URLFeatureExtractor\nfeatures/extractor.py]
     C --> C1[URL-only parsing\nbez mreže]
     C --> C2[Live provjere\nSSL / WHOIS / DNS / HTML]
@@ -17,6 +17,7 @@ flowchart LR
     F --> G[PredictResponse\nklasifikacija, confidence,\ntop_features, notes]
     G --> H[Chrome/Edge extension popup\nzeleno = sigurno, crveno = sumnjivo]
     G --> I[Swagger UI / bilo koji API klijent]
+    G --> J[frontend/ web UI\nservira ga FastAPI na /]
 ```
 
 ## Komponente
@@ -25,7 +26,8 @@ flowchart LR
 |---|---|---|
 | Feature extraction | `features/extractor.py` | Iz sirovog URL-a rekonstruiše 30 feature-a ekvivalentnih UCI Phishing Websites Dataset-u |
 | Model | `model/train.py`, `model/artifacts/*.pkl` | GridSearchCV trening Random Forest-a na UCI datasetu, serijalizacija modela |
-| API | `api/main.py`, `api/schemas.py` | FastAPI aplikacija: `/predict`, `/health`, validacija, CORS |
+| API | `api/main.py`, `api/schemas.py` | FastAPI aplikacija: `/predict`, `/health`, validacija, CORS, servira `frontend/` na `/` |
+| Web UI | `frontend/` | Čist HTML/CSS/JS — unos URL-a, dugme "Provjeri", prikaz rezultata i top 3 feature-a |
 | Extension | `extension/` | Manifest V3 popup koji poziva API i prikazuje rezultat |
 | Testovi | `tests/` | pytest testovi za feature extraction i API |
 
